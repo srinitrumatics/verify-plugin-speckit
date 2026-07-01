@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "verify-plugin-speckit"
+version = "1.0.0"
+description = "Spec-Kit + Graphify evaluators for verify-runtime."
+requires-python = ">=3.11"
+dependencies = ["verify-runtime>=1.0"]
+
+[project.entry-points."verify.evaluators"]
+spec = "verify_speckit.spec"
+plan = "verify_speckit.plan"
+architecture = "verify_speckit.architecture"
+tasks = "verify_speckit.tasks"
+graph = "verify_speckit.graph"
+coverage = "verify_speckit.coverage"
+prompts = "verify_speckit.prompts"
+
+[project.entry-points."verify.selftests"]
+speckit = "verify_speckit.selftest:run"
+
+[tool.setuptools.packages.find]
+include = ["verify_speckit*"]
