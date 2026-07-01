@@ -1,0 +1,28 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      # Depends on verify-runtime. Target state (once published):
+      - run: pip install verify-runtime
+      # Pre-publish alternative — install the sibling repo directly, e.g.:
+      #   pip install "git+https://github.com/<org>/verify-runtime@main"
+
+      - run: pip install -e .
+
+      # Spec-Kit parser + behavioral fixture suites.
+      - run: python -m unittest discover -s verify_speckit/tests -v
+      # End-to-end: confirm both suites are discoverable and green together.
+      - run: verify selftest
