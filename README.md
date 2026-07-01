@@ -26,6 +26,8 @@ verify            # spec-kit stages resolve automatically via entry points
 verify --list     # spec/plan/architecture/tasks/graph/coverage/prompts show source `plugin:verify-plugin-speckit`
 ```
 
+Releasing this package? See **[PUBLISHING.md](PUBLISHING.md)** — publish `verify-runtime` first.
+
 Depends on `verify-runtime>=1.0`. The Graphify/spec surfaces the evaluators need (`specs_dir`,
 `manifest`, `graphify`) live in `verify_speckit/_graphify.py` and use only the public runtime
 `ctx` contract, so the runtime stays stack-agnostic. Ships its own `verify.selftests` suite
